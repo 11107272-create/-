@@ -1,0 +1,15 @@
+// 計算預算使用率與提醒狀態
+function getBudgetStatus(monthlyExpense, monthlyBudget) {
+  if (!monthlyBudget || monthlyBudget <= 0) {
+    return { percent: 0, status: "請先設定每月預算" };
+  }
+
+  const percent = (monthlyExpense / monthlyBudget) * 100;
+
+  if (percent >= 100) {
+    return { percent, status: "已達預算上限或超支" };
+  } else if (percent >= 80) {
+    return { percent, status: "預算即將用完，請留意支出" };
+  }
+
+  return { percent, status: "預算使用正常" };    
